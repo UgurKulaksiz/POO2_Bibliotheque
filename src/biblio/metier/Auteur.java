@@ -76,52 +76,56 @@ public class Auteur {
     }
 
     /* METHODES */
-    public void addOuvrage(Ouvrage o ){
+    public void addOuvrage(Ouvrage o) {
         listOuvrage.add(o);
         o.getListAuteur().add(this);
     }
 
-    public void removeOuvrage(Ouvrage o){
+    public void removeOuvrage(Ouvrage o) {
         listOuvrage.remove(o);
         o.getListAuteur().remove(this);
     }
 
-    public Set<Ouvrage> listerOuvrages(){
+    public Set<Ouvrage> listerOuvrages() {
         // lister ouvrages
         return listOuvrage;
     }
 
-    public List<Ouvrage> listerOuvrages(TypeOuvrage to){
+    public List<Ouvrage> listerOuvrages(TypeOuvrage to) {
         // lister ouvrages d'un type
         List<Ouvrage> listOuvrageType = new ArrayList<>();
 
-        /* Parcourir les ouvrages */
-        for (Ouvrage o : listOuvrage){
-            if (o.getTo().equals(to)) listOuvrageType.add(o);
-        }
+        /*
+        ENONCE V6
+        1.Remplacez les instructions de tri utilisant une classe anonyme par une lambda expression.
+         */
+        listOuvrageType.stream().filter(o -> o.getTo().equals(to)).forEach(o -> listOuvrageType.add(o));
 
         return listOuvrageType;
     }
-    public List<Livre> listerLivres(TypeLivre tl){
+
+    public List<Livre> listerLivres(TypeLivre tl) {
         // lister livres d'un type
         List<Livre> listLivreType = new ArrayList<>();
 
-        for (Ouvrage o : listOuvrage){
-            if(o.getTo().equals(LIVRE)) {
-                Livre l = (Livre)o;
-                if(l.getTl().equals(tl)) listLivreType.add(l);
-            }
-        }
+        /*
+        ENONCE V6
+        1.Remplacez les instructions de tri utilisant une classe anonyme par une lambda expression.
+         */
+        listerOuvrages(LIVRE).stream().filter(l -> ((Livre) l).getTl().equals(tl)).forEach(l -> listLivreType.add((Livre) l));
 
         return listLivreType;
     }
-    public List<Ouvrage> listerOuvrages(String genre){
+
+    public List<Ouvrage> listerOuvrages(String genre) {
         // lister ouvrages d'un genre
         List<Ouvrage> listOuvrageGenre = new ArrayList<>();
 
-        for (Ouvrage o : listOuvrage){
-            if (o.getGenre().equals(genre)) listOuvrageGenre.add(o);
-        }
+        /*
+        ENONCE V6
+        1.Remplacez les instructions de tri utilisant une classe anonyme par une lambda expression.
+         */
+        listOuvrage.stream().filter(o->o.getGenre().equals(genre)).forEach(o->listOuvrageGenre.add(o));
 
         return listOuvrageGenre;
     }

@@ -57,35 +57,15 @@ public class ExemplaireViewConsole extends AbstractView<Exemplaire> {
                 String descriptionEtat = sc.nextLine();
 
                 System.out.println("Ouvrage : ");
-                List<Ouvrage> listO = GestionMVCold.abViewOuvrage.getAll();
-                // présenter les ouvrages par ordre de titre ==> classe anonyme
-                /*
-                listO.sort(new Comparator<Ouvrage>() {
-                    @Override
-                    public int compare(Ouvrage o1, Ouvrage o2) {
-                        return o1.getTitre().compareTo(o2.getTitre());
-                    }
-                });
-                 */
-                //TODO présenter les ouvrages par ordre de titre ==> lambda
-                listO.sort((o1, o2) -> o1.getTitre().compareTo(o2.getTitre()));
+                // présenter les ouvrages par ordre de titre ==> lambda
+                List<Ouvrage> listO = GestionMVCold.abViewOuvrage.getAll(Comparator.comparing(Ouvrage::getTitre));
 
                 int ch = choixListe(listO);
                 ex = new Exemplaire(matricule, descriptionEtat, listO.get(ch - 1));
 
-                System.out.println("Rayon");
-                List<Rayon> listR = GestionMVCold.abViewRayon.getAll();
-                // présenter les rayons par ordre de code ==> classe anonyme
-                /*
-                listR.sort(new Comparator<Rayon>() {
-                    @Override
-                    public int compare(Rayon o1, Rayon o2) {
-                        return o1.getCodeRayon().compareTo(o2.getCodeRayon());
-                    }
-                });
-                 */
-                //TODO présenter les rayons par ordre de code ==> lambda
-                listR.sort((o1, o2) -> o1.getCodeRayon().compareTo(o2.getCodeRayon()));
+                System.out.println("Rayon : ");
+                // présenter les rayons par ordre de code ==> lambda
+                List<Rayon> listR = GestionMVCold.abViewRayon.getAll(Comparator.comparing(Rayon::getCodeRayon));
 
                 ch = choixListe(listR);
                 ex.setRayon(listR.get(ch - 1));
@@ -197,13 +177,7 @@ public class ExemplaireViewConsole extends AbstractView<Exemplaire> {
     private void louer(Exemplaire e) {
         // chosir un lecteur et enregistrer la location dans LOCATIONS
         System.out.println("Choix d'un lecteur : ");
-        List<Lecteur> listLecteur = GestionMVCold.abViewLecteur.getAll();
-        listLecteur.sort(new Comparator<Lecteur>() {
-            @Override
-            public int compare(Lecteur l1, Lecteur l2) {
-                return l1.getNumlecteur() - l2.getNumlecteur();
-            }
-        });
+        List<Lecteur> listLecteur = GestionMVCold.abViewLecteur.getAll(Comparator.comparing(Lecteur::getNumlecteur));
 
         int choixLec = choixListe(listLecteur);
         Lecteur lChoisi = listLecteur.get(choixLec - 1);

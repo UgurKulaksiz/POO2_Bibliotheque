@@ -2,6 +2,7 @@ package biblio.mvcold.model;
 
 import biblio.metier.Exemplaire;
 import biblio.metier.Rayon;
+import biblio.mvcold.GestionMVCold;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,10 @@ public class ModelRayon extends DAO<Rayon> implements DAOSpecialRayon {
     @Override
     public boolean remove(Rayon r) {
         boolean ok = listRayonDatas.remove(r);
+
+        for (Exemplaire e : r.getListExemplaire()) {
+            GestionMVCold.modelExemplaire.remove(e);
+        }
         notifyObservers();
 
         return ok;

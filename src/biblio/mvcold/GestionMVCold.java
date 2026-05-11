@@ -73,7 +73,7 @@ public class GestionMVCold {
             System.exit(1);
         }
 
-        List<String> listOptions = Arrays.asList("Auteurs", "Exemplaires", "Lecteurs", "Rayons", "Fin");
+        List<String> listOptions = Arrays.asList("Auteurs", "Exemplaires", "Lecteurs", "Ouvrages", "Rayons", "Fin");
         do {
             int choix = Utilitaire.choixListe(listOptions);
             switch (choix) {
@@ -87,9 +87,12 @@ public class GestionMVCold {
                     abViewLecteur.menu();
                     break;
                 case 4:
-                    abViewRayon.menu();
+                    abViewOuvrage.menu();
                     break;
                 case 5:
+                    abViewRayon.menu();
+                    break;
+                case 6:
                     System.exit(0);
             }
         } while (true);

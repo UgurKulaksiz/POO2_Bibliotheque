@@ -1,6 +1,8 @@
 package biblio.mvcold.view;
 
 import biblio.metier.Lecteur;
+import biblio.mvcold.controller.ControllerSpecialAuteur;
+import biblio.mvcold.controller.ControllerSpecialLecteur;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -18,7 +20,7 @@ public class LecteurViewConsole extends AbstractView<Lecteur> {
     public void menu() {
         update(controller.getAll());
 
-        List options = Arrays.asList("Ajouter lecteur", "Retirer lecteur", "Rechercher lecteur", "Modifier lecteur", "Ajouter les lecteurs", "Fin");
+        List options = Arrays.asList("Ajouter lecteur", "Retirer lecteur", "Rechercher lecteur", "Modifier lecteur", "Chargement du fichier", "Fin");
         do {
             int choix = choixListe(options);
 
@@ -36,7 +38,7 @@ public class LecteurViewConsole extends AbstractView<Lecteur> {
                     modifierLecteur();
                     break;
                 case 5:
-                    ajouterLecteurFichier();
+                    ajouterChargementFichier();
                     break;
                 case 6:
                     return;
@@ -135,30 +137,8 @@ public class LecteurViewConsole extends AbstractView<Lecteur> {
         controller.update(l); /* Mise à jour du lecteur choisi */
     }
 
-    public void ajouterLecteurFichier() {
-        try {
-            // Ouvrir le fichier "nouveaux_lecteurs.txt" en lecture
-            Scanner fichier = new Scanner(new File("C:\\Ugur Kulaksiz Condorcet Mons Cours\\BAC 2 2023-2024 Ugur Kulaksiz\\Q2\\POO 2\\nouveaux_lecteurs.txt"));
-
-            while (fichier.hasNext()) {
-                // Lire chaque ligne du fichier
-                String line = fichier.nextLine();
-
-                // Séparer les informations du lecteur
-                String[] infoLecteur = line.split(", ");
-
-                // Créer un nouvel objet Lecteur
-                Lecteur nouveauLecteur = new Lecteur(infoLecteur[0], infoLecteur[1], LocalDate.parse(infoLecteur[2]), infoLecteur[3], infoLecteur[4], infoLecteur[5]);
-
-                // Ajouter le nouveau lecteur à la liste des lecteurs
-                controller.add(nouveauLecteur);
-            }
-
-            // Fermer le fichier (Scanner)
-            fichier.close();
-        } catch (FileNotFoundException e) {
-            System.out.println("Le fichier 'nouveaux_lecteurs.txt' n'a pas été trouvé.");
-        }
+    public void ajouterChargementFichier() {
+        ((ControllerSpecialLecteur)controller).ajouterChargementParFichier();
     }
 
     private void affMsg(String msg) {

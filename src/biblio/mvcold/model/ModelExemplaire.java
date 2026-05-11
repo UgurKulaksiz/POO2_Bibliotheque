@@ -3,6 +3,7 @@ package biblio.mvcold.model;
 import biblio.metier.Exemplaire;
 import biblio.metier.Lecteur;
 import biblio.metier.Mail;
+import biblio.mvcold.GestionMVCold;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,10 @@ public class ModelExemplaire extends DAO<Exemplaire> implements DAOSpecialExempl
     @Override
     public boolean remove(Exemplaire e) {
         boolean ok = listExemplaireDatas.remove(e);
+
+        e.setOuvrage(null);
+        GestionMVCold.LOCATIONS.remove(e);
+
         notifyObservers();
 
         return ok;

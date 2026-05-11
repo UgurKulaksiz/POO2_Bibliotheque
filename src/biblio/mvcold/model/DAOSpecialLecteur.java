@@ -1,2 +1,5 @@
-package biblio.mvcold.model;public interface DAOSpecialLecteur {
+package biblio.mvcold.model;
+
+public interface DAOSpecialLecteur {
+    public void ajoutChargementParFichier();
 }

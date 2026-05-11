@@ -1,2 +1,5 @@
-package biblio.mvcold.controller;public interface ControllerSpecialLecteur {
+package biblio.mvcold.controller;
+
+public interface ControllerSpecialLecteur {
+    void ajouterChargementParFichier();
 }

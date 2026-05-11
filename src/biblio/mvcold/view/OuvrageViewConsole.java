@@ -47,17 +47,11 @@ public class OuvrageViewConsole extends AbstractView<Ouvrage> {
         Ouvrage o = null;
         List<OuvrageFactory> lof = new ArrayList<>(Arrays.asList(new LivreFactory(), new CDFactory(), new DVDFactory()));
         o = lof.get(choix - 1).create();
-        // affecter un ou plusieurs auteurs
-        List<Auteur> listA = abViewAuteur.getAll();
 
-        // trier les auteurs présentés par ordre de nom et prénom  ==>  classe anonyme
-        listA.sort(new Comparator<Auteur>() {
-            @Override
-            public int compare(Auteur a1, Auteur a2) {
-                if (a1.getNom().equals(a2.getNom())) return a1.getPrenom().compareTo(a2.getPrenom());
-                return a1.getNom().compareTo(a2.getNom());
-            }
-        });
+        // affecter un ou plusieurs auteurs
+        // trier les auteurs présentés par ordre de nom et prénom  ==>  utiliser Lambda
+        List<Auteur> listA = abViewAuteur.getAll(Comparator.comparing(Auteur::getNom).thenComparing(Auteur::getPrenom));
+
         // ne pas présenter les auteurs déjà enregistrés pour cet ouvrage
         do {
             Iterator<Auteur> listIteratorAuteur = listA.iterator();
@@ -74,13 +68,6 @@ public class OuvrageViewConsole extends AbstractView<Ouvrage> {
 
         } while (true);
 
-        //TODO utiliser Lambda
-        listA.sort((o1, o2) -> {
-            if (o1.getNom().equals(o2.getNom()))
-                return o1.getPrenom().compareTo(o2.getPrenom());
-
-            return o1.getNom().compareTo(o2.getNom());
-        });
 
         controller.add(o);
     }
